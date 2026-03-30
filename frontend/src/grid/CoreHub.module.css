@@ -1,0 +1,504 @@
+.wrap {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(167,139,250,0.02) 2px,
+    rgba(167,139,250,0.02) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.side {
+  width: 228px;
+  flex-shrink: 0;
+  padding: 1.25rem 0.85rem;
+  border-right: 1px solid rgba(167, 139, 250, 0.1);
+  background: linear-gradient(180deg, rgba(8, 4, 20, 0.92) 0%, rgba(4, 6, 18, 0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  z-index: 2;
+}
+
+.hero {
+  padding: 0 0.35rem 1rem;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+  margin-bottom: 0.75rem;
+}
+
+.heroLabel {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  color: rgba(196, 181, 253, 0.55);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.heroTitle {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.28rem;
+  font-weight: 600;
+  margin: 0;
+  background: linear-gradient(105deg, #c4b5fd 0%, #f472b6 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+  filter: drop-shadow(0 0 18px rgba(167, 139, 250, 0.35));
+}
+
+.heroSub {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: rgba(165, 180, 210, 0.8);
+  font-weight: 400;
+}
+
+.catBtn {
+  text-align: left;
+  padding: 0.52rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(200, 210, 235, 0.78);
+  font-size: 0.8rem;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.catBtn:hover {
+  background: rgba(167, 139, 250, 0.08);
+  color: #f5f3ff;
+}
+
+.catActive {
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.32);
+  color: #faf5ff;
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.12);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  z-index: 2;
+  padding: 1rem 1.25rem 5rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.searchWrap {
+  flex: 1;
+  position: relative;
+  min-width: 200px;
+  max-width: 400px;
+}
+
+.search {
+  width: 100%;
+  padding: 0.58rem 1rem 0.58rem 2.2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  background: rgba(6, 4, 18, 0.65);
+  color: #f5f3ff;
+  font-size: 0.84rem;
+}
+
+.search::placeholder {
+  color: rgba(130, 150, 180, 0.45);
+}
+
+.search:focus {
+  outline: none;
+  border-color: rgba(244, 114, 182, 0.45);
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.12);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.72rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: rgba(196, 181, 253, 0.5);
+  letter-spacing: 0.08em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 1rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.card {
+  position: relative;
+  border-radius: 16px;
+  padding: 1.05rem 0.95rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(150deg, rgba(18, 12, 36, 0.82) 0%, rgba(6, 8, 22, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(196, 181, 253, 0.4), transparent 42%, rgba(34, 211, 238, 0.2));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(196, 181, 253, 0.28);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.5),
+    0 0 36px rgba(167, 139, 250, 0.08);
+}
+
+.card:hover::before {
+  opacity: 0.55;
+}
+
+.card:focus-visible {
+  outline: 2px solid rgba(244, 114, 182, 0.65);
+  outline-offset: 2px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.glyph {
+  font-size: 1.95rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 14px rgba(196, 181, 253, 0.4));
+}
+
+.chip {
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.22rem 0.42rem;
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.12);
+  color: #a5f3fc;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.cardTitle {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 0 0 0.32rem;
+  color: #faf5ff;
+  letter-spacing: 0.02em;
+}
+
+.cardTag {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(165, 180, 210, 0.88);
+  min-height: 2.15em;
+}
+
+.cardFoot {
+  margin-top: 0.85rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(196, 181, 253, 0.45);
+}
+
+/* Runner (open app) */
+.runner {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: rgba(2, 4, 12, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.runnerHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+}
+
+.backBtn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 16, 32, 0.85);
+  color: #e0e7ff;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.backBtn:hover {
+  border-color: rgba(196, 181, 253, 0.35);
+  background: rgba(167, 139, 250, 0.1);
+}
+
+.runnerTitle {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: #f5f3ff;
+  margin: 0;
+}
+
+.runnerBody {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: auto;
+}
+
+.pad {
+  width: 100%;
+  min-height: 220px;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  background: rgba(6, 8, 22, 0.75);
+  color: #ecfeff;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  resize: vertical;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.pad:focus {
+  outline: none;
+  border-color: rgba(244, 114, 182, 0.45);
+}
+
+.hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.72rem;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.docsLayout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem;
+  min-height: 280px;
+}
+
+@media (max-width: 720px) {
+  .docsLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docList {
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  background: rgba(4, 6, 18, 0.75);
+  padding: 0.5rem;
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+.docRow {
+  width: 100%;
+  text-align: left;
+  padding: 0.48rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(220, 225, 245, 0.9);
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin-bottom: 0.25rem;
+}
+
+.docRow:hover {
+  background: rgba(167, 139, 250, 0.1);
+}
+
+.docRowActive {
+  border-color: rgba(244, 114, 182, 0.35);
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.toolbarRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.miniBtn {
+  padding: 0.38rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 14, 28, 0.85);
+  color: #e0e7ff;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.miniBtn:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.docTitleInput {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  background: rgba(6, 8, 22, 0.75);
+  color: #faf5ff;
+  font-size: 0.84rem;
+}
+
+.mediaBox {
+  border-radius: 14px;
+  border: 1px dashed rgba(167, 139, 250, 0.28);
+  padding: 1.25rem;
+  text-align: center;
+  background: rgba(6, 8, 20, 0.5);
+}
+
+.mediaControls {
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.video {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 12px;
+  margin-top: 0.75rem;
+  background: #000;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calcDisplay {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.75rem;
+  text-align: right;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(4, 6, 18, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  color: #a5f3fc;
+  margin-bottom: 0.75rem;
+  min-height: 2.5rem;
+}
+
+.calcGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  max-width: 280px;
+}
+
+.calcKey {
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 18, 36, 0.9);
+  color: #f1f5f9;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.calcKey:hover {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(196, 181, 253, 0.35);
+}
+
+.calcKeyWide {
+  grid-column: span 2;
+}
